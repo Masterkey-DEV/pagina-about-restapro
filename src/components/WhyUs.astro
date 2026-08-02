@@ -1,0 +1,103 @@
+---
+const points = [
+  {
+    title: 'Hablas con quien escribe el código',
+    body: 'No hay gerente de cuenta traduciendo tus ideas. El ingeniero que te atiende es el mismo que programa.',
+  },
+  {
+    title: 'Dos revisores, no diez',
+    body: 'Cada entrega pasa por ambos. Suficiente para detectar errores, poco para que se diluya la responsabilidad.',
+  },
+  {
+    title: 'Decisiones en horas, no en comités',
+    body: 'Sin jerarquías internas que aprobar. Un cambio de rumbo se conversa y se aplica el mismo día.',
+  },
+  {
+    title: 'Precio de equipo pequeño',
+    body: 'Pagas desarrollo, no la estructura de una agencia. El costo refleja el trabajo, no la oficina.',
+  },
+];
+---
+<section class="whyus" id="equipo">
+  <div class="container grid">
+    <div class="col-left reveal">
+      <p class="eyebrow">Por qué nosotros</p>
+      <h2>Dos ingenieros, no una agencia</h2>
+      <p class="lead">
+        Ser pequeños es la decisión, no la limitación. Elegimos quedarnos en dos
+        para que cada proyecto reciba la misma atención que le daríamos al nuestro.
+      </p>
+    </div>
+
+    <dl class="col-right">
+      {points.map((p) => (
+        <div class="point reveal">
+          <dt>{p.title}</dt>
+          <dd>{p.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .whyus {
+    background: var(--paper);
+    color: var(--ink-900);
+    padding-block: clamp(72px, 9vw, 110px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(32px, 6vw, 72px);
+  }
+
+  .col-left .eyebrow {
+    color: var(--blueprint);
+  }
+  .col-left h2 {
+    margin-top: 10px;
+    font-size: clamp(26px, 3.2vw, 36px);
+    max-width: 14ch;
+  }
+  .lead {
+    margin-top: 20px;
+    font-size: 15.5px;
+    color: var(--slate-dark);
+    max-width: 40ch;
+    line-height: 1.65;
+  }
+
+  .col-right {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .point {
+    padding: 22px 0;
+    border-top: 1px solid var(--line-on-light);
+  }
+  .point:last-child {
+    border-bottom: 1px solid var(--line-on-light);
+  }
+  .point dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink-900);
+  }
+  .point dd {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--slate-dark);
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

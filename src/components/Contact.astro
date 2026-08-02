@@ -1,0 +1,68 @@
+---
+---
+<section class="contact" id="contacto">
+  <div class="container bracketed panel reveal">
+    <div class="panel-copy">
+      <p class="eyebrow">Contacto</p>
+      <h2>Empecemos con una conversación, no con un formulario de ventas</h2>
+      <p class="lead">
+        Escríbenos y cuéntanos qué necesitas construir. Respondemos nosotros mismos,
+        directo, normalmente el mismo día.
+      </p>
+    </div>
+
+    <div class="panel-actions">
+      <a href="mailto:contacto@dosbit.dev" class="btn btn-primary">contacto@dosbit.dev</a>
+      <a href="https://wa.me/573000000000" class="btn btn-ghost" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--ink-900);
+    padding-block: clamp(60px, 8vw, 90px) clamp(90px, 10vw, 130px);
+  }
+
+  .panel {
+    background: var(--ink-700);
+    border: 1px solid var(--line-on-dark-strong);
+    border-radius: var(--radius);
+    padding: clamp(36px, 5vw, 56px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .panel.bracketed::before,
+  .panel.bracketed::after {
+    width: 20px;
+    height: 20px;
+  }
+
+  .panel-copy {
+    max-width: 52ch;
+  }
+  .panel-copy h2 {
+    margin-top: 10px;
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--paper);
+  }
+  .lead {
+    margin-top: 16px;
+    color: var(--slate);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .panel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .panel-actions .btn {
+    justify-content: center;
+  }
+</style>

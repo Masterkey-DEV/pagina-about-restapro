@@ -1,0 +1,171 @@
+---
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="#top" class="mark" aria-label="Dosbit — inicio">
+      <span class="mark-word">DOSBIT</span>
+      <span class="mark-tag">ingeniería de software</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajo">Trabajo</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#equipo">Por qué nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <a href="#contacto" class="btn btn-primary cta-header">Hablemos de tu proyecto</a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil">
+    <a href="#servicios">Servicios</a>
+    <a href="#trabajo">Trabajo</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#equipo">Por qué nosotros</a>
+    <a href="#contacto" class="btn btn-primary">Hablemos de tu proyecto</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 18, 32, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-on-dark);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+  }
+
+  .mark {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .mark-word {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.02em;
+  }
+  .mark-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-top: 4px;
+  }
+
+  .nav {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+  }
+  .nav a {
+    text-decoration: none;
+    color: var(--paper);
+    opacity: 0.82;
+    transition: opacity 0.15s ease, color 0.15s ease;
+    position: relative;
+  }
+  .nav a:hover {
+    opacity: 1;
+    color: var(--brass-soft);
+  }
+
+  .cta-header {
+    flex-shrink: 0;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 1px solid var(--line-on-dark-strong);
+    border-radius: var(--radius);
+  }
+  .menu-toggle span {
+    display: block;
+    height: 1.5px;
+    margin-inline: 8px;
+    background: var(--paper);
+  }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px var(--gutter) 20px;
+    border-top: 1px solid var(--line-on-dark);
+  }
+  .mobile-nav.is-open {
+    display: flex;
+  }
+  .mobile-nav a {
+    padding: 12px 4px;
+    text-decoration: none;
+    color: var(--paper);
+    font-size: 15px;
+    border-bottom: 1px solid var(--line-on-dark);
+  }
+  .mobile-nav .btn {
+    margin-top: 10px;
+    justify-content: center;
+    border-bottom: none;
+  }
+
+  @media (max-width: 860px) {
+    .nav,
+    .cta-header {
+      display: none;
+    }
+    .menu-toggle {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    mobileNav?.classList.toggle('is-open', !isOpen);
+  });
+  mobileNav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      mobileNav.classList.remove('is-open');
+    })
+  );
+
+  // Safety net: if the viewport crosses back to desktop while the
+  // mobile menu is open, close it so it can't get stuck visible.
+  const desktopQuery = window.matchMedia('(min-width: 861px)');
+  desktopQuery.addEventListener('change', (e) => {
+    if (e.matches) {
+      toggle?.setAttribute('aria-expanded', 'false');
+      mobileNav?.classList.remove('is-open');
+    }
+  });
+</script>
